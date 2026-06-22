@@ -39,7 +39,7 @@ def registrar_prestamo(lista):
         print("ERROR!! el codigo ingresado es incorrecto.")
     while True:
         titulo_libro = input("Ingrese el titulo del libro: ")
-        if validar_titulo_libro(titulo_prestamo, lista):
+        if validar_titulo_libro(titulo_libro):
             break
         print("ERROR!! nombre de libro no encontrado.")
     while True:
@@ -55,6 +55,7 @@ def registrar_prestamo(lista):
     while True:
         multa_pendiente = input("Ingrese la multa pendiente: ")
         if validar_multa_pendiente(multa_pendiente):
+            multa_pendiente=int(multa_pendiente)
             break
         print("ERROR!! la multa debe ser un vaor númerico mayot a 0.")
 
@@ -70,7 +71,7 @@ def registrar_prestamo(lista):
     }
 
     lista.append(prestamo)
-    prestamo("Préstamo realizado con éxito!")
+    print("Préstamo realizado con éxito!")
 
 
 
@@ -107,10 +108,10 @@ def validar_dias_prestamo(dias):
     except ValueError:
         return False
     
-def multa_pendiente(multa):
+def validar_multa_pendiente(multa):
     try:
         multita = int(multa)
-        if multa >=0:
+        if multita >=0:
             return True
         return False
     except ValueError:
@@ -130,4 +131,35 @@ def eliminar_prestamo(lista,eliminar):
         lista.pop(posicion)
         print("Se ha eliminado correctamente su préstamo.")
 
-def            
+def actualizar_confirmaciones(lista):
+    for prestamo in lista:
+        if prestamo["multa_pendiente"] >=5000:
+            prestamo["seguimiento"] = True
+        else:
+            prestamo["seguimiento"] = False
+    print("Estados de confirmacion actualizados.")
+
+prestamos =[]
+
+while True:
+    mostrar_menu()
+    opcion = leer_opcion()
+    if opcion == 1:
+        registrar_prestamo(prestamos)
+    if opcion==2:
+        codigo_reserva = input("Ingrese código a buscar: ")
+        posicion = buscar_prestamo(prestamos, codigo_reserva)
+        if posicion ==-1:
+            print("ERROR! código de reserva no existe.")
+        else:
+            print("Reservas:", prestamos[posicion])
+    if opcion==3:
+        codigo_reserva = input("Ingrese código de reserva a eliminar: ")
+        eliminar_prestamo(prestamos,codigo_reserva) 
+    if opcion==4:
+        actualizar_confirmaciones(prestamos)
+    if opcion == 5:
+        mostrar_prestamos(prestamos)
+    if opcion== 6:
+        print("Adios!!")
+        break            
